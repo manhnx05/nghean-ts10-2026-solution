@@ -1,0 +1,23 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.pdf
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.run.xml
+
+# Ignore everything else if needed, but since we are specifically adding files, we don't need a strict "ignore all except tex" if we only add what we need. However, to fulfill "chỉ commit các file .tex", we can just ignore specific build outputs.
