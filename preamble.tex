@@ -1,0 +1,48 @@
+% --- CÁC GÓI CẦN THIẾT ---
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2cm, right=2cm}
+\usepackage{tikz}
+\usepackage{tkz-euclide}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage[many]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{fontawesome5} % Dùng cho icon con mắt
+\usepackage{mathptmx}     % Font chữ có chân (Serif) giống trong ảnh
+
+% --- THIẾT LẬP KHOẢNG CÁCH ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setstretch{1.25}
+
+% --- ĐỊNH NGHĨA MÀU SẮC ---
+\definecolor{myblue}{RGB}{0, 20, 180}     % Màu xanh đậm của tiêu đề
+\definecolor{mygray}{RGB}{245, 245, 245}  % Màu xám nhạt của nền khung
+\definecolor{solred}{RGB}{190, 40, 40}    % Màu đỏ của chữ Solution
+\definecolor{mycyan}{RGB}{0, 200, 200}    % Màu xanh dương nhạt của biểu tượng kết thúc
+
+% --- TẠO MÔI TRƯỜNG KHUNG BÀI TẬP ---
+\newtcolorbox{myproblem}[1]{
+    enhanced,
+    colback=mygray,
+    colframe=mygray,
+    boxrule=0pt,
+    arc=1.5mm,
+    top=5mm, bottom=3mm, left=3mm, right=3mm,
+    fontupper=\normalsize,
+    attach boxed title to top left={xshift=2mm, yshift=-3.5mm},
+    boxed title style={
+        enhanced,
+        colback=myblue,
+        colframe=myblue,
+        arc=1.5mm,
+        boxrule=0pt,
+        top=1.5mm, bottom=1.5mm, left=2mm, right=3mm
+    },
+    coltitle=white,
+    fonttitle=\sffamily\bfseries,
+    title={\faEye\ \ #1}
+}
