@@ -1,0 +1,67 @@
+\begin{myproblem}{Câu 3 (2,5 điểm)}
+\textbf{a)} Có hai nhóm học sinh cùng đến một cửa hàng để mua hoa quả. Nhóm thứ nhất mua $3 \text{ kg}$ táo và $5 \text{ kg}$ cam, tổng số tiền phải trả là $225$ nghìn đồng. Nhóm thứ hai mua $4 \text{ kg}$ táo và $2 \text{ kg}$ cam, tổng số tiền phải trả là $160$ nghìn đồng. Hãy tính giá tiền $1 \text{ kg}$ táo và giá tiền $1 \text{ kg}$ cam.
+
+\vspace{0.15cm}
+\textbf{b)} Một ô tô tải khởi hành từ thành phố A để đi đến thành phố B. Sau đó $36$ phút, một ô tô con cũng xuất phát từ thành phố A để đi đến thành phố B trên cùng một tuyến đường với vận tốc lớn hơn vận tốc của ô tô tải là $15 \text{ km/h}$. Do vận tốc lớn hơn nên ô tô con đã đuổi kịp và đến thành phố B cùng lúc với ô tô tải. Giả thiết rằng vận tốc của mỗi xe là không đổi trên cả tuyến đường. Hãy tính vận tốc của mỗi xe, biết quãng đường giữa hai thành phố A và B là $154 \text{ km}$.
+
+\vspace{0.15cm}
+\textbf{c)} Cho phương trình $x^2 - 5x + 1 = 0$ có hai nghiệm $x_1, x_2$. Không giải phương trình, tính giá trị biểu thức
+\[ P = \dfrac{1}{2 + \sqrt{23x_1^2 - 1}} + \dfrac{3x_2^2 + 7}{5x_2 + 1}. \]
+\end{myproblem}
+
+\textcolor{solred}{Solution.}
+
+\textbf{a) Tính giá tiền 1 kg táo và 1 kg cam:} \\
+Gọi giá tiền $1 \text{ kg}$ táo là $x$ (nghìn đồng) và giá tiền $1 \text{ kg}$ cam là $y$ (nghìn đồng). Điều kiện: $x > 0, y > 0$. \\
+Nhóm thứ nhất mua $3 \text{ kg}$ táo và $5 \text{ kg}$ cam hết $225$ nghìn đồng, ta có phương trình:
+\[ 3x + 5y = 225 \quad (1) \]
+Nhóm thứ hai mua $4 \text{ kg}$ táo và $2 \text{ kg}$ cam hết $160$ nghìn đồng, ta có phương trình:
+\[ 4x + 2y = 160 \implies 2x + y = 80 \quad (2) \]
+Từ (1) và (2), ta có hệ phương trình:
+\[ \begin{cases} 3x + 5y = 225 \\ 2x + y = 80 \end{cases} \implies \begin{cases} 3x + 5(80 - 2x) = 225 \\ y = 80 - 2x \end{cases} \]
+\[ \implies \begin{cases} 400 - 7x = 225 \\ y = 80 - 2x \end{cases} \implies \begin{cases} 7x = 175 \\ y = 80 - 2x \end{cases} \implies \begin{cases} x = 25 \\ y = 30 \end{cases} \text{ (thỏa mãn điều kiện)} \]
+Vậy giá tiền $1 \text{ kg}$ táo là $25.000$ đồng và $1 \text{ kg}$ cam là $30.000$ đồng.
+
+\vspace{0.3cm}
+\textbf{b) Tính vận tốc của mỗi xe:} \\
+Gọi vận tốc của ô tô tải là $x \text{ (km/h)}$. Điều kiện: $x > 0$. \\
+Vận tốc của ô tô con là $x + 15 \text{ (km/h)}$. \\
+Thời gian ô tô tải đi hết quãng đường AB là: $\dfrac{154}{x} \text{ (giờ)}$. \\
+Thời gian ô tô con đi hết quãng đường AB là: $\dfrac{154}{x + 15} \text{ (giờ)}$. \\
+Đổi $36 \text{ phút} = \dfrac{36}{60} \text{ giờ} = \dfrac{3}{5} \text{ giờ}$. \\
+Vì ô tô con xuất phát sau $36$ phút nhưng đến B cùng lúc với ô tô tải nên thời gian đi của ô tô con ít hơn ô tô tải là $\dfrac{3}{5}$ giờ, ta có phương trình:
+\[ \dfrac{154}{x} - \dfrac{154}{x + 15} = \dfrac{3}{5} \]
+\[ \implies \dfrac{154(x + 15) - 154x}{x(x + 15)} = \dfrac{3}{5} \implies \dfrac{2310}{x^2 + 15x} = \dfrac{3}{5} \]
+\[ \implies 3(x^2 + 15x) = 11550 \implies x^2 + 15x - 3850 = 0 \]
+Ta có $\Delta = 15^2 - 4 \cdot 1 \cdot (-3850) = 15625 > 0$, $\sqrt{\Delta} = 125$.
+Phương trình có hai nghiệm:
+\[ x_1 = \dfrac{-15 + 125}{2} = 55 \text{ (thỏa mãn)}, \quad x_2 = \dfrac{-15 - 125}{2} = -70 \text{ (loại)} \]
+Vậy vận tốc của ô tô tải là $55 \text{ km/h}$, vận tốc của ô tô con là $55 + 15 = 70 \text{ km/h}$.
+
+\vspace{0.3cm}
+\textbf{c) Tính giá trị biểu thức $P$:} \\
+Theo định lí Vi-ét đối với phương trình $x^2 - 5x + 1 = 0$, ta có:
+\[ \begin{cases} x_1 + x_2 = 5 \\ x_1x_2 = 1 \end{cases} \implies x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2 = 5^2 - 2 \cdot 1 = 23 \]
+
+Vì $x_1, x_2$ là nghiệm của phương trình $x^2 - 5x + 1 = 0$ nên ta có:
+\[ x_1^2 - 5x_1 + 1 = 0 \implies 5x_1 - 1 = x_1^2 \]
+Mặt khác, ta lại có:
+\[ 23x_1^2 - 1 = 23x_1^2 - 1 + 2(x_1^2 - 5x_1 + 1) = 25x_1^2 - 10x_1 + 1 = (5x_1 - 1)^2 \]
+Do đó: 
+\[ \sqrt{23x_1^2 - 1} = \sqrt{(5x_1 - 1)^2} = |5x_1 - 1| = 5x_1 - 1 = x_1^2 \quad (\text{vì } 5x_1 - 1 = x_1^2 \ge 0) \]
+
+Tương tự, với $x_2$ ta có:
+\[ 5x_2 = x_2^2 + 1 \implies 5x_2 + 1 = x_2^2 + 2 \]
+
+Thay vào biểu thức $P$, ta được:
+\begin{align*}
+P &= \dfrac{1}{x_1^2 + 2} + \dfrac{3(x_2^2+1) + 4}{x_2^2 + 2} \\
+  &= \dfrac{1}{x_1^2 + 2} + \dfrac{3(x_2^2 + 2) + 1}{x_2^2 + 2} \\
+  &= 3 + \dfrac{1}{x_1^2 + 2} + \dfrac{1}{x_2^2 + 2} \\
+  &= 3 + \dfrac{x_1^2 + x_2^2 + 4}{(x_1x_2)^2 + 2(x_1^2 + x_2^2) + 4}
+\end{align*}
+
+Thay các giá trị $x_1^2 + x_2^2 = 23$ và $x_1x_2 = 1$ vào biểu thức:
+\[ P = 3 + \dfrac{23 + 4}{1^2 + 2 \cdot 23 + 4} = 3 + \dfrac{27}{51} = 3 + \dfrac{9}{17} = \dfrac{60}{17} \]
+
+Vậy giá trị của biểu thức là $P = \dfrac{60}{17}$. \hfill \textcolor{mycyan}{$\nabla$}
