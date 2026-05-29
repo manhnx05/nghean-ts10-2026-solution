@@ -1,0 +1,246 @@
+\begin{myproblem}{Câu 4 \textit{(3,0 điểm)}}
+Cho tam giác $ABC$ có ba góc nhọn ($AB < AC$) và nội tiếp đường tròn $(O)$. Các đường cao $AD, BE$ và $CF$ của tam giác $ABC$ cắt nhau tại $H$. Gọi $M$ là trung điểm của $BC$, đường kính $AL$ của đường tròn $(O)$ cắt $ME$ tại $N$.
+
+\textbf{a)} Chứng minh tứ giác $AEHF$ nội tiếp.
+
+\vspace{0.15cm}
+\textbf{b)} Chứng minh $\widehat{BAD} = \widehat{LAC}$ và $AE.AB = 2AN.OM$.
+
+\vspace{0.15cm}
+\textbf{c)} Tia $AM$ cắt $EF$ tại $K$. Gọi $I$ là chân đường vuông góc hạ từ $K$ xuống $BC$. Đường tròn ngoại tiếp tam giác $ADI$ cắt $AB$ và $AC$ tương ứng tại $P$ và $Q$ ($P, Q$ khác $A$). Chứng minh $K$ là trực tâm của tam giác $APQ$.
+\end{myproblem}
+
+\textcolor{solred}{Solution.}
+
+% Điền lời giải của Câu 4 vào đây... \hfill \textcolor{mycyan}{$\nabla$}
+\begin{center}
+\begin{tikzpicture}[scale=1.5, thick]
+    % --- 1. KHỞI TẠO TỌA ĐỘ CHUẨN XÁC ---
+    \coordinate (O) at (0,0);
+    \def\R{2.5} % Bán kính đường tròn ngoại tiếp
+    
+    % Chọn các góc để tạo thành tam giác nhọn có AB < AC thoáng đãng
+    \coordinate (A) at (105:\R);
+    \coordinate (B) at (210:\R);
+    \coordinate (C) at (330:\R);
+    
+    % Vẽ đường tròn ngoại tiếp (O) dạng nét dày (thick) màu đen
+    \draw[black, thick] (O) circle (\R);
+    
+    % --- 2. XÁC ĐỊNH CÁC ĐIỂM HÌNH HỌC ---
+    \tkzDefPointBy[projection=onto B--C](A) \tkzGetPoint{D}
+    \tkzDefPointBy[projection=onto A--C](B) \tkzGetPoint{E}
+    \tkzDefPointBy[projection=onto A--B](C) \tkzGetPoint{F}
+    \tkzInterLL(A,D)(B,E) \tkzGetPoint{H}
+    
+    % Trung điểm M và đường kính AL
+    \tkzDefBarycentricPoint(B=1,C=1) \tkzGetPoint{M}
+    \tkzDefPointBy[homothety=center O ratio -1](A) \tkzGetPoint{L}
+    
+    % Giao điểm N của AL và ME
+    \tkzInterLL(A,L)(M,E) \tkzGetPoint{N}
+    
+    % --- 3. VẼ CÁC ĐOẠN THẲNG (TOÀN BỘ DÙNG NÉT THICK MÀU ĐEN) ---
+    % Tam giác chính ABC
+    \draw[black, thick] (A) -- (B) -- (C) -- cycle;
+    
+    % Hệ thống đường cao
+    \draw[black, thick] (A) -- (D);
+    \draw[black, thick] (B) -- (E);
+    \draw[black, thick] (C) -- (F);
+    
+    % Các đường nối phụ phục vụ chứng minh
+    \draw[black, thick] (A) -- (L);
+    \draw[black, thick] (M) -- (E);
+    \draw[black, thick] (O) -- (M);
+    \draw[black, thick] (C) -- (L);
+    \draw[black, thick] (B) -- (L);
+    \draw[black, thick] (H) -- (L);
+
+
+    
+    % --- 4. KÝ HIỆU GÓC VUÔNG NHỎ GỌN ---
+    \tkzMarkRightAngles[size=0.15, color=black, thin](A,D,C B,E,A C,F,A O,M,C)
+    
+    % --- 5. ĐẶT NHÃN CHỮ CÁC ĐIỂM ---
+    \tkzLabelPoints[above](A)
+    \tkzLabelPoints[below](D,M,L)
+    \tkzLabelPoints[left](B,F)
+    \tkzLabelPoints[right](C,E)
+    \tkzLabelPoints[above right](O)
+    \tkzLabelPoints[above left](H)
+    \tkzLabelPoints[below right](N)
+    
+    % Vẽ chấm tròn nhỏ tại các đỉnh và giao điểm
+    \tkzDrawPoints[color=black, fill=white, size=4](A,B,C,O,H,D,E,F,M,L,N)
+\end{tikzpicture}
+\end{center}
+
+\textbf{a) Chứng minh tứ giác $AEHF$ nội tiếp:}\\
+Vì $BE \perp AC \implies \widehat{AEH} = 90^\circ$. Do đó, $\Delta AEH$ vuông tại $E$. \\
+Suy ra: 3 điểm $A, E, H$ cùng thuộc đường tròn đường kính $AH$ (1).
+
+Vì $CF \perp AB \implies \widehat{AFH} = 90^\circ$. Do đó, $\Delta AFH$ vuông tại $F$. \\
+Suy ra: 3 điểm $A, F, H$ cùng thuộc đường tròn đường kính $AH$ (2).
+
+Từ (1) và (2), suy ra cả 4 điểm $A, E, H, F$ cùng nằm trên đường tròn đường kính $AH$.\\
+Vậy tứ giác $AEHF$ là tứ giác nội tiếp.
+
+\vspace{0.3cm}
+\textbf{b) Chứng minh $\widehat{BAD} = \widehat{LAC}$ và $AE \cdot AB = 2AN \cdot OM$:}
+
+\textit{Ý 1: Chứng minh $\widehat{BAD} = \widehat{LAC}$}
+
+Ta có: $\widehat{BAD} + \widehat{ABC} = 90^\circ$ (do $AD \perp BC$).
+Và $\widehat{LAC} + \widehat{ALC} = 90^\circ$ (do $AL$ là đường kính $\implies \widehat{ACL} = 90^\circ$).
+Mà $\widehat{ABC} = \widehat{ALC}$ (góc nội tiếp cùng chắn cung $AC$).
+$\implies \widehat{BAD} = \widehat{LAC}$.
+
+\textit{Ý 2: Chứng minh $AE \cdot AB = 2AN \cdot OM$}
+
+Ta có $BHCL$ là hình bình hành (do $BH \parallel CL$ cùng $\perp AC$ và $CH \parallel BL$ cùng $\perp AB$). \\
+Suy ra hai đường chéo $BC$ và $HL$ cắt nhau tại trung điểm $M$ của mỗi đường. \\
+Xét $\Delta AHL$ có $O, M$ lần lượt là trung điểm $AL, HL \implies OM$ là đường trung bình $\implies AH = 2OM$. \\
+
+Trong $\Delta BEC$ vuông tại $E$, có trung tuyến $ME \implies ME = MC \implies \widehat{MEC} = \widehat{ECM}$. \\
+Mà $\widehat{ECM} = \widehat{AHE}$ (cùng phụ với $\widehat{DAC}$). \\
+$\implies \widehat{MEC} = \widehat{AHE}$. \\
+
+Mặt khác, $\widehat{AEN} + \widehat{MEC} = 180^\circ$ (kề bù) $\implies \widehat{AEN} + \widehat{AHE} = 180^\circ$. \\
+Lại có $\widehat{AHB} + \widehat{AHE} = 180^\circ$ (kề bù) $\implies \widehat{AEN} = \widehat{AHB}$.
+
+Xét $\Delta AEN$ và $\Delta AHB$ có:
+\[
+\begin{cases} 
+\widehat{NAE} = \widehat{BAH} \quad (\text{do } \widehat{LAC} = \widehat{BAD}) \\ 
+\widehat{AEN} = \widehat{AHB} \quad (\text{cmt}) 
+\end{cases} 
+\implies \Delta AEN \sim \Delta AHB \text{ (g.g)} 
+\]
+\[ 
+\implies \frac{AE}{AH} = \frac{AN}{AB} \implies AE \cdot AB = AH \cdot AN 
+\]
+
+Thay $AH = 2OM$ vào đẳng thức trên, ta được: 
+\[
+AE \cdot AB = 2OM \cdot AN \quad \text{(đpcm)}
+\]
+
+\vspace{0.3cm}
+\textbf{c) Chứng minh $K$ là trực tâm của tam giác $APQ$:}\\
+\begin{center}
+\begin{tikzpicture}[scale=1.5, thick]
+    % --- 1. KHỞI TẠO TỌA ĐỘ TAM GIÁC NHỌN (AB < AC) ---
+    \coordinate (O) at (0,0);
+    \def\R{2.6} 
+    
+    \coordinate (A) at (115:\R);
+    \coordinate (B) at (210:\R);
+    \coordinate (C) at (330:\R);
+    
+    \draw[black, thick] (O) circle (\R);
+    
+    % --- 2. XÁC ĐỊNH CÁC ĐIỂM HÌNH HỌC ---
+    \tkzDefPointBy[projection=onto B--C](A) \tkzGetPoint{D}
+    \tkzDefPointBy[projection=onto A--C](B) \tkzGetPoint{E}
+    \tkzDefPointBy[projection=onto A--B](C) \tkzGetPoint{F}
+    \tkzInterLL(A,D)(B,E) \tkzGetPoint{H}
+    \tkzDefBarycentricPoint(B=1,C=1) \tkzGetPoint{M}
+    
+    \tkzInterLL(A,M)(E,F) \tkzGetPoint{K}
+    \tkzDefPointBy[projection=onto B--C](K) \tkzGetPoint{I}
+    
+    \tkzDefCircle[circum](A,D,I) \tkzGetPoint{O_adi}
+    \tkzInterLC(A,B)(O_adi,A) \tkzGetPoints{A_fake}{P}
+    \tkzInterLC(A,C)(O_adi,A) \tkzGetPoints{Q}{A_fake2}
+    \tkzDefBarycentricPoint(E=1,F=1) \tkzGetPoint{S}
+    
+    % Điểm L và J cho cách giải viết tay
+    \tkzDefPointBy[symmetry=center O](A) \tkzGetPoint{L}
+    \tkzInterLC(A,M)(O,A) \tkzGetPoints{A_fake3}{J}
+    
+    % --- 3. VẼ CÁC ĐOẠN THẲNG ---
+    \draw[black, thick] (A) -- (B) -- (C) -- cycle;
+    \draw[black, thick] (A) -- (D);
+    \draw[black, thick] (B) -- (E);
+    \draw[black, thick] (C) -- (F);
+    \draw[black, thick] (A) -- (J); % AM kéo dài cắt (O) tại J
+    \draw[black, thick] (E) -- (F);
+    \draw[black, thick] (K) -- (I);
+    \draw[black, thick] (P) -- (Q);
+    \draw[black, thick] (A) -- (L); % Đường kính AL
+    \draw[black, thick] (J) -- (L);
+    
+    \draw[black, thick] (A) -- (I);
+    \draw[black, thick] (I) -- (P);
+    \draw[black, thick] (I) -- (Q);
+    \draw[black, thick] (M) -- (S);
+    \draw[black, thick] (M) -- (E);
+    \draw[black, thick] (M) -- (F);
+    
+    \tkzDrawCircle[black, thick](O_adi,A)
+    
+    \draw[black, thick] (P) -- (K);
+    \draw[black, thick] (Q) -- (K);
+    
+    % --- 4. KÝ HIỆU GÓC VUÔNG ---
+    \tkzMarkRightAngles[size=0.15, color=black, thin](A,D,C B,E,A C,F,A K,I,C A,P,I A,Q,I M,S,F A,J,L)
+    
+    % --- 5. ĐẶT NHÃN CHỮ ---
+    \tkzLabelPoints[above](A,S)
+    \tkzLabelPoints[below](D,I,M,L)
+    \tkzLabelPoints[left](B,F)
+    \tkzLabelPoints[left=3pt](P)
+    \tkzLabelPoints[right](C,E)
+    \tkzLabelPoints[right=3pt](Q)
+    \tkzLabelPoints[above right](K)
+    \tkzLabelPoints[left=3pt, above=1pt](H)
+    \tkzLabelPoints[below right=2pt](O)
+    \tkzLabelPoints[below](J)
+
+    
+    \tkzDrawPoints[color=black, fill=white, size=4](A,B,C,D,E,F,H,M,K,I,P,Q,O,S,L,J)
+\end{tikzpicture}
+\end{center}
+
+Gọi $S$ là trung điểm $FE$; gọi $I'$ là giao điểm của $AS$ và $BC$; tia $AM$ cắt $(O)$ tại $J$.\\[0.15cm]
+Ta có $\Delta AFE \sim \Delta ACB$ (g.g) $\implies \dfrac{AF}{AC} = \dfrac{FE}{BC} = \dfrac{FE/2}{BC/2} = \dfrac{FS}{CM}$.\\[0.15cm]
+Kết hợp $\widehat{AFE} = \widehat{ACB}$, suy ra $\Delta AFS \sim \Delta ACM$ (c.g.c)\\[0.1cm]
+$\implies \widehat{FAS} = \widehat{CAM} \implies \widehat{FAS} - \widehat{BAD} = \widehat{CAM} - \widehat{CAL} \implies \widehat{DAI'} = \widehat{LAJ}$.\\[0.15cm]
+Lại có $\widehat{ADI'} = \widehat{AJL} = 90^\circ$ (do góc nội tiếp chắn nửa đường tròn),\\[0.1cm]
+nên $\Delta ADI' \sim \Delta AJL$ (g.g) $\implies \dfrac{AI'}{DI'} = \dfrac{AL}{JL} \hfill (1)$
+
+Trong $\Delta MEF$ cân tại $M$ ($ME=MF=\dfrac{1}{2}BC$), $MS$ là trung tuyến nên $MS \perp FE$.\\[0.15cm]
+Mà $AL \perp FE$ (tính chất trực tâm và đường tròn ngoại tiếp), suy ra $MS \parallel AL$.\\[0.15cm]
+Ta có $\widehat{AJL} = \widehat{MSK} = 90^\circ$ và $\widehat{LAJ} = \widehat{SMK}$ (hai góc so le trong do $AL \parallel MS$) \\[0.1cm]
+$\implies \Delta AJL \sim \Delta MSK$ (g.g) $\implies \dfrac{AL}{JL} = \dfrac{MK}{SK} \hfill (2)$
+
+Mặt khác, $\Delta AFS \sim \Delta ACM \implies \widehat{ASF} = \widehat{AMC} \implies \widehat{ASK} = \widehat{AMI'}$ (hai góc cùng bù với hai góc bằng nhau).\\[0.15cm]
+Lại có $\widehat{SAK} = \widehat{I'AM}$ (góc chung), do đó $\Delta ASK \sim \Delta AMI'$ (g.g)\\[0.1cm]
+$\implies \dfrac{AK}{AI'} = \dfrac{SK}{MI'} \implies AK \cdot MI' = AI' \cdot SK \hfill (3)$
+
+Từ (1), (2) và (3) $\implies \dfrac{AI'}{DI'} = \dfrac{MK}{SK} \implies AI' \cdot SK = MK \cdot DI'$\\[0.1cm]
+$\implies AK \cdot MI' = MK \cdot DI' \implies \dfrac{AK}{MK} = \dfrac{DI'}{MI'}$.\\[0.15cm]
+Theo định lý Thales đảo, ta có $KI' \parallel AD$. Mà $AD \perp BC \implies KI' \perp BC$. \\[0.15cm]
+Vì $KI \perp BC$ tại $I$ (giả thiết) nên $I' \equiv I$, tức là $A, S, I$ thẳng hàng.
+
+Từ $\widehat{FAS} = \widehat{CAM} \implies \widehat{FAS} + \widehat{SAM} = \widehat{CAM} + \widehat{SAM} \implies \widehat{FAK} = \widehat{CAI}$.\\[0.15cm]
+Xét $\Delta FAK$ và $\Delta CAI$ có $\widehat{AFK} = \widehat{ACI}$ (do tứ giác $BFEC$ nội tiếp) và $\widehat{FAK} = \widehat{CAI}$\\[0.1cm]
+$\implies \Delta FAK \sim \Delta CAI$ (g.g) $\implies \dfrac{AK}{AI} = \dfrac{FK}{CI} \hfill (4)$
+
+Tương tự, xét $\Delta AKE$ và $\Delta AIB$ có $\widehat{AEK} = \widehat{ABI}$ và $\widehat{EAK} = \widehat{BAI}$\\[0.1cm]
+$\implies \Delta AKE \sim \Delta AIB$ (g.g) $\implies \dfrac{AK}{AI} = \dfrac{EK}{BI} \hfill (5)$
+
+Từ (4) và (5) $\implies \dfrac{FK}{CI} = \dfrac{EK}{BI} \implies \dfrac{BI}{CI} = \dfrac{EK}{FK} \hfill (6)$
+
+Đường tròn ngoại tiếp $\Delta ADI$ vuông tại $D$ có tâm là trung điểm $AI$. \\[0.15cm]
+Vì $P, Q$ nằm trên đường tròn này nên $\widehat{API} = \widehat{AQI} = 90^\circ \implies IP \perp AB, IQ \perp AC$.\\[0.15cm]
+Có $IQ \perp AC$ và $BE \perp AC \implies IQ \parallel BE$.\\[0.15cm]
+Theo định lý Thales trong $\Delta BCE$: $\dfrac{BI}{CI} = \dfrac{EQ}{QC} \hfill (7)$
+
+Từ (6) và (7) $\implies \dfrac{EK}{FK} = \dfrac{EQ}{QC}$.\\[0.15cm]
+Theo định lý Thales đảo trong $\Delta FCE$, suy ra $KQ \parallel FC$.\\[0.15cm]
+Mà $FC \perp AB \implies KQ \perp AB \implies QK \perp AP$.
+
+Chứng minh hoàn toàn tương tự (bằng cách dùng $IP \parallel BE$), ta chứng minh được $PK \perp AQ$.\\[0.15cm]
+Hai đường cao $PK$ và $QK$ cắt nhau tại $K$, vậy $K$ là trực tâm của $\Delta APQ$ (điều phải chứng minh). \hfill \textcolor{mycyan}{$\nabla$}
