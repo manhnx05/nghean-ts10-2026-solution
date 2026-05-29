@@ -1,0 +1,101 @@
+\begin{myproblem}{Câu 5 (1,0 điểm)}
+\textbf{a)} Quả bóng bàn sử dụng trong thi đấu quốc tế là loại bóng nhựa Poly cao cấp, thân thiện với môi trường, độ bền cao và có dạng hình cầu (hình vẽ). Biết rằng đường kính quả bóng bàn là $4 \text{ cm}$. Tính thể tích quả bóng bàn đó.
+
+\textbf{b)} Người ta thiết kế một vật trang trí hình trụ bằng một loại chất liệu trong suốt, bên trong có một hình nón màu sắc rực rỡ. Biết rằng đỉnh hình nón là tâm đáy trên của hình trụ, đáy hình nón trùng với đáy dưới của hình trụ và đường sinh hình nón bằng $6 \text{ cm}$ (tham khảo hình vẽ). Hãy tìm giá trị lớn nhất của thể tích vật trang trí đó.
+
+\vspace{0.3cm}
+\begin{center}
+    \begin{tikzpicture}[scale=0.8, thick]
+        \def\R{2.2} % Bán kính đáy
+        \def\H{3.5} % Chiều cao
+        
+        % Vẽ hình trụ
+        % Đáy trên
+        \draw (0,\H) ellipse (\R cm and 0.6cm);
+        
+        % Đáy dưới (nửa trước liền, nửa sau đứt)
+        \draw (-\R,0) arc (180:360:\R cm and 0.6cm);
+        \draw[dashed] (\R,0) arc (0:180:\R cm and 0.6cm);
+        
+        % Hai đường sinh của hình trụ
+        \draw (-\R,0) -- (-\R,\H);
+        \draw (\R,0) -- (\R,\H);
+        
+        % Vẽ hình nón bên trong (nét đứt)
+        \coordinate (S) at (0,\H); % Đỉnh hình nón là tâm đáy trên
+        \draw[dashed, line width=1pt] (S) -- (-\R,0);
+        \draw[dashed, line width=1pt] (S) -- (\R,0);
+        
+    \end{tikzpicture}
+\end{center}
+\end{myproblem}
+
+\textcolor{solred}{Solution.}
+
+\textbf{a) Tính thể tích quả bóng bàn:} \\
+Gọi đường kính của quả bóng là d và bán kính quả bóng là r. \\
+Quả bóng bàn có dạng hình cầu với đường kính $d = 4 \text{ cm}$. \\
+Bán kính của quả bóng bàn là: 
+\[ r = \dfrac{d}{2} = \dfrac{4}{2} = 2 \text{ (cm)} \]
+Thể tích của quả bóng bàn là:
+\[ V = \dfrac{4}{3}\pi r^3 = \dfrac{4}{3}\pi \cdot 2^3 = \dfrac{32\pi}{3} \approx 33,51 \text{ (cm}^3\text{)} \]
+Vậy thể tích quả bóng bàn là $\dfrac{32\pi}{3} \text{ cm}^3$.
+
+\vspace{0.3cm}
+\textbf{b) Tìm giá trị lớn nhất của thể tích vật trang trí:} \\
+Gọi bán kính đáy của hình trụ (cũng là bán kính đáy hình nón) là $r \text{ (cm)}$, chiều cao của hình trụ (cũng là chiều cao hình nón) là $h \text{ (cm)}$. Điều kiện: $r > 0, h > 0$. 
+
+\begin{center}
+    \begin{tikzpicture}[scale=1, thick]
+        \def\R{2.5}
+        \def\H{4}
+        
+        % Hình trụ
+        \draw (0,\H) ellipse (\R cm and 0.6cm);
+        \draw (-\R,0) arc (180:360:\R cm and 0.6cm);
+        \draw[dashed] (\R,0) arc (0:180:\R cm and 0.6cm);
+        \draw (-\R,0) -- (-\R,\H);
+        \draw (\R,0) -- (\R,\H);
+        
+        % Các điểm
+        \coordinate (O) at (0,0);
+        \coordinate (S) at (0,\H);
+        \coordinate (A) at (\R,0);
+        \coordinate (B) at (-\R,0);
+        
+        % Hình nón (đường sinh)
+        \draw[dashed] (S) -- (B);
+        \draw[thick] (S) -- (A) node[midway, right=2pt] {$l=6$};
+        
+        % Chiều cao và bán kính
+        \draw[dashed, thick] (S) -- (O) node[midway, left] {$h$};
+        \draw[dashed, thick] (O) -- (A) node[midway, below] {$r$};
+        
+        % Ký hiệu góc vuông
+        \draw (0.2,0) -- (0.2,0.2) -- (0,0.2);
+        
+        % Tên điểm
+        \fill (O) circle (1.5pt) node[below] {$O$};
+        \fill (S) circle (1.5pt) node[above] {$S$};
+        
+    \end{tikzpicture}
+\end{center}
+
+Theo giả thiết, đường sinh của hình nón là $l = 6 \text{ cm}$. \\
+Xét tam giác vuông tạo bởi chiều cao $h$, bán kính đáy $r$ và đường sinh $l$, áp dụng định lý Pytagore ta có:
+\[ h^2 + r^2 = l^2 \implies r^2 = l^2 - h^2 = 36 - h^2 \]
+Vì $r > 0 \implies r^2 > 0 \implies 36 - h^2 > 0 \implies 0 < h < 6$.
+
+Thể tích của vật trang trí (chính là thể tích của khối trụ) là:
+\[ V_{\text{trụ}} = \pi r^2 h = \pi (36 - h^2) h \]
+Với $0 < h < 6$. \\
+Ta xét:
+\[ V_{\text{trụ}}^2 = \pi^2 h^2 (36 - h^2)^2 = \dfrac{\pi^2}{2} \cdot 2h^2 \cdot (36 - h^2) \cdot (36 - h^2) \]
+Áp dụng bất đẳng thức AM-GM (Cauchy) cho $3$ số dương $2h^2, (36 - h^2), (36 - h^2)$, ta có:
+\[ 2h^2(36 - h^2)(36 - h^2) \le \left( \dfrac{2h^2 + 36 - h^2 + 36 - h^2}{3} \right)^3 = \left( \dfrac{72}{3} \right)^3 = 24^3 = 13824 \]
+Do đó:
+\[ V_{\text{trụ}}^2 \le \dfrac{\pi^2}{2} \cdot 13824 = 6912\pi^2 \implies V_{\text{trụ}} \le \sqrt{6912\pi^2} = 48\pi\sqrt{3} \]
+Dấu "=" xảy ra khi và chỉ khi:
+\[ 2h^2 = 36 - h^2 \implies 3h^2 = 36 \implies h^2 = 12 \implies h = 2\sqrt{3} \text{ (thỏa mãn } 0 < h < 6\text{)} \]
+Khi đó, $r^2 = 36 - 12 = 24 \implies r = 2\sqrt{6} \text{ (cm)}$. \\
+Vậy giá trị lớn nhất của thể tích vật trang trí là $48\pi\sqrt{3} \text{ cm}^3$. \hfill \textcolor{mycyan}{$\nabla$}
